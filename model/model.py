@@ -266,7 +266,7 @@ class UNet(nn.Module):
         self.e2 = Block(base, base * 2, patch=4)  # 80x120  -> 20x30
         self.e3 = Block(base * 2, base * 4, patch=8)  # 40x60   -> 5x7
         self.e4 = Block(base * 4, base * 8, patch=8)  # 20x30   -> 2x3
-        self.e5 = Block(base * 8, base * 16, patch=10)  # 10x15   -> 1x1
+        self.e5 = Block(base * 8, base * 16, patch=5)  # 10x15   -> 2x3 (修复空间坍塌)
 
         self.ctsta = CTSTA(base * 16, pool_size=2)  # 💥 内部聚合维持 2x2 分辨率
 
